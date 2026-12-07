@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Real Estate Intelligence</title><link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<header><div><h1>Real Estate Intelligence</h1><p>Gurgaon property insights, price estimates and recommendations</p></div><span class="badge">MACHINE LEARNING</span></header>
+<nav><button class="tab active" data-tab="overview">Overview</button><button class="tab" data-tab="predict">Price prediction</button><button class="tab" data-tab="recommend">Recommendations</button></nav>
+<main>
+<section id="overview" class="panel">
+  <h2>Market overview</h2><div id="kpis" class="grid"></div>
+  <div class="card"><h3>Top sectors by median price</h3><canvas id="sectorChart"></canvas></div>
+  <p class="note">Figures use the supplied dataset. Confirm the price unit before interpreting or publishing results.</p>
+</section>
+<section id="predict" class="panel hidden">
+  <h2>Estimate a property price</h2>
+  <form id="predictForm" class="form">
+    <label>Property type<select name="property_type"><option value="flat">Flat</option><option value="house">House</option></select></label>
+    <label>Sector<input name="sector" placeholder="sector 85" required></label>
+    <label>Area (sq. ft.)<input name="area" type="number" min="1" required></label>
+    <label>Bedrooms<input name="bedRoom" type="number" min="0" value="3"></label>
+    <label>Bathrooms<input name="bathroom" type="number" min="0" value="2"></label>
+    <label>Balcony<input name="balcony" placeholder="2"></label>
+    <label>Floor number<input name="floorNum" type="number" min="0"></label>
+    <label>Furnishing type<input name="furnishing_type" type="number" placeholder="Use dataset coding"></label>
+    <button type="submit">Predict price</button>
+  </form><div id="predictionResult" class="result"></div>
+</section>
+<section id="recommend" class="panel hidden">
+  <h2>Find matching properties</h2>
+  <form id="recommendForm" class="form">
+    <label>Minimum budget (dataset units)<input name="budget_min" type="number" min="0" step="0.01" required></label>
+    <label>Maximum budget (dataset units)<input name="budget_max" type="number" min="0" step="0.01" required></label>
+    <label>Bedrooms (optional)<input name="bedrooms" type="number" min="0"></label>
+    <label>Sector (optional)<input name="sector" placeholder="sector 85"></label>
+    <label>Property type (optional)<select name="property_type"><option value="">Any</option><option value="flat">Flat</option><option value="house">House</option></select></label>
+    <button type="submit">Recommend properties</button>
+  </form><div id="recommendationResults"></div>
+</section>
+</main><footer>Prototype only · Not a formal property valuation or investment advice</footer>
+<script src="app.js"></script>
+</body></html>\n

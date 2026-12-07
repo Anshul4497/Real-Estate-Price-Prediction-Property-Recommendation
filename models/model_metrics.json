@@ -1,0 +1,8 @@
+{
+  "model_name": "ExtraTrees",
+  "mae": 0.5893760962086291,
+  "rmse": 1.3083715892895376,
+  "r2": 0.8096491843277502,
+  "target": "price",
+  "target_unit": "Verify source units; sample values suggest crore"
+}
